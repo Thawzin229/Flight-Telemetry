@@ -1,0 +1,25 @@
+meta {
+  name: Invalid latitude
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://127.0.0.1:8000/api/v1/telemetry
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {"records":[{"flight_id":"FL-100","aircraft_id":"AC-1","sequence":99,"recorded_at":"2026-11-27T12:05:00Z","latitude":91,"longitude":-0.12,"altitude_ft":30000,"ground_speed_kts":480,"heading_deg":270,"vertical_rate_fpm":0,"engine_temp_c":620,"fuel_remaining_kg":8200,"status_flags":0}]}
+}
+
+tests {
+  test("bad latitude is rejected", function() {
+    expect(res.status).to.equal(422);
+  });
+}

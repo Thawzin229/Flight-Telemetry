@@ -1,0 +1,29 @@
+meta {
+  name: Valid batch
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8000/api/v1/telemetry
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {"records":[{"flight_id":"FL-100","aircraft_id":"AC-1","sequence":1,"recorded_at":"2026-11-27T12:00:00Z","latitude":51.5,"longitude":-0.12,"altitude_ft":30000,"ground_speed_kts":480,"heading_deg":270,"vertical_rate_fpm":0,"engine_temp_c":620,"fuel_remaining_kg":8200,"status_flags":0},{"flight_id":"FL-100","aircraft_id":"AC-1","sequence":2,"recorded_at":"2026-11-27T12:01:00Z","latitude":51.6,"longitude":-0.13,"altitude_ft":35000,"ground_speed_kts":500,"heading_deg":271,"vertical_rate_fpm":120,"engine_temp_c":625,"fuel_remaining_kg":8100,"status_flags":0}]}
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("both records were received", function() {
+    expect(res.body.received).to.equal(2);
+  });
+}

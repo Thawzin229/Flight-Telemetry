@@ -1,0 +1,27 @@
+meta {
+  name: 01 Telemetry
+}
+
+script:pre-request {
+  const CryptoJS = require('crypto-js');
+  const { v4: uuidv4 } = require('uuid');
+
+  const body = req.getBody({ raw: true }) || '';
+  const query = req.getQueryString();
+  const path = req.getPath();
+  const target = query ? path + '?' + query : path;
+
+  const timestamp = Math.floor(Date.now() / 1000).toString();
+  const nonce = uuidv4().replace(/-/g, '');
+  const bodyHash = CryptoJS.SHA256(body).toString(CryptoJS.enc.Hex);
+  const canonical = [req.getMethod().toUpperCase(), target, timestamp, nonce, bodyHash].join('\n');
+
+  const clientId = bru.getCollectionVar('client_id') || bru.getEnvVar('client_id') || 'client-a';
+  const secret = bru.getCollectionVar('client_secret') || bru.getEnvVar('client_secret') || 'primary-secret-a';
+  const signature = CryptoJS.HmacSHA256(canonical, secret).toString(CryptoJS.enc.Hex);
+
+  req.setHeader('X-Client-Key-Id', clientId);
+  req.setHeader('X-Timestamp', timestamp);
+  req.setHeader('X-Nonce', nonce);
+  req.setHeader('X-Signature', signature);
+}

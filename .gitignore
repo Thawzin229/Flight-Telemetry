@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.env
+telemetry.db
+telemetry.db-wal
+telemetry.db-shm
