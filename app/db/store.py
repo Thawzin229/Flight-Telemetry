@@ -3,13 +3,6 @@ from datetime import datetime, timezone
 
 from app.models.telemetry import Record
 
-FIELDS = (
-    "flight_id, aircraft_id, sequence, recorded_at, latitude, longitude, "
-    "altitude_ft, ground_speed_kts, heading_deg, vertical_rate_fpm, "
-    "engine_temp_c, fuel_remaining_kg, status_flags, ingested_at"
-)
-MARKS = "?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?"
-
 
 class Store:
     def __init__(self, path: str):
@@ -72,7 +65,14 @@ class Store:
                     ingested_at,
                 )
                 result = connection.execute(
-                    f"INSERT OR IGNORE INTO telemetry ({FIELDS}) VALUES ({MARKS})",
+                    """
+                    INSERT OR IGNORE INTO telemetry (
+                        flight_id, aircraft_id, sequence, recorded_at,
+                        latitude, longitude, altitude_ft, ground_speed_kts,
+                        heading_deg, vertical_rate_fpm, engine_temp_c,
+                        fuel_remaining_kg, status_flags, ingested_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
                     values,
                 )
                 if result.rowcount == 1:
