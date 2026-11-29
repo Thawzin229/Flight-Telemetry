@@ -11,12 +11,12 @@ I'm early in my Python journey. I used AI for some parts of this project
   SQLite connection and SQL helpers. I read every line and understand it
   (section 3).
 - **Bruno collection** (`bruno/`) — AI helped generate the collection and
-  the signing script. I ran it and checked it works (section 4).
+  the signing script. I ran it and checked it works
 - **Signing logic** (`app/auth/signing.py`) — AI helped with the HMAC and
-  canonical string. I reviewed it and fixed a bug (section 2).
-- **Python Methods** — I use agentic coding to write me an example of add_telemery
-  and some python funtions and methods that i dont know about then i explored every single line 
-  of code and i tried to write myself and understand it.
+  canonical string. I reviewed it and fixed a bug.
+- **Python Methods** — I used AI assistance to help me understand some of
+  the more complex logic and to guide me where I needed it then i explored
+  every single line of code and i tried to write myself and understand it.
 
 
 ## 2. Key Python Patterns I Learned
