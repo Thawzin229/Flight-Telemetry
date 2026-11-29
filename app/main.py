@@ -26,8 +26,8 @@ app.include_router(flights.router)
 @app.middleware("http")
 async def add_request_id(request: Request, call_next):
     request_id = request.headers.get("X-Request-Id") or str(uuid.uuid4())
-    response = await call_next(request)
-    response.headers["X-Request-Id"] = request_id
+    response = await call_next(request) # call the next middleware or route handler
+    response.headers["X-Request-Id"] = request_id # for logging and tracing purposes
     log.info(
         json.dumps(
             {

@@ -34,6 +34,6 @@ class Batch(BaseModel):
     @model_validator(mode="before")
     @classmethod
     def allow_one_record(cls, data: object) -> object:
-        if isinstance(data, dict) and "records" not in data:
+        if isinstance(data, dict) and "records" not in data: #single record condition
             return {"records": [data]}
         return data

@@ -38,6 +38,7 @@ async def verify_request(request: Request) -> str:
     if age > settings.timestamp_skew_seconds:
         raise HTTPException(status_code=401, detail="Timestamp is outside the window")
 
+     # i use this to revoke a client, but we can use db data to check the client
     if client_id == settings.revoked_client_id:
         raise HTTPException(status_code=401, detail="Client is revoked")
     if client_id != settings.client_id:
@@ -52,7 +53,7 @@ async def verify_request(request: Request) -> str:
         body,
     )
 
-    secrets = [settings.client_secret]
+    secrets = [settings.client_secret] # key rotation
     if settings.old_client_secret:
         secrets.append(settings.old_client_secret)
 
